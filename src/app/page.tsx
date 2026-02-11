@@ -1,65 +1,182 @@
-import Image from "next/image";
+'use client';
+
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import {
+  Dumbbell,
+  CalendarDays,
+  Timer,
+  TrendingUp,
+  CircleDollarSign,
+  WifiOff,
+  UserX,
+  ShieldCheck,
+  Play,
+  ArrowRight,
+} from 'lucide-react';
+
+const valueProps = [
+  { icon: CircleDollarSign, label: '100% Free' },
+  { icon: WifiOff, label: 'Works Offline' },
+  { icon: UserX, label: 'No Signup Required' },
+  { icon: ShieldCheck, label: 'Privacy-First' },
+];
+
+const features = [
+  {
+    icon: CalendarDays,
+    title: 'Build Schedules',
+    description:
+      'Create custom workout plans with our schedule builder. Choose from 30+ exercises with detailed demos and instructions.',
+  },
+  {
+    icon: Timer,
+    title: 'Track Workouts',
+    description:
+      'Log weights, reps, and sets in real-time. Built-in rest timer and auto-save keep you focused on lifting.',
+  },
+  {
+    icon: TrendingUp,
+    title: 'Monitor Progress',
+    description:
+      'See personal records, volume trends, and workout history. All your fitness data stored locally on your device.',
+  },
+];
+
+const steps = [
+  {
+    number: 1,
+    title: 'Create Your Schedule',
+    description: 'Pick exercises, set your reps and sets, organize by training days.',
+  },
+  {
+    number: 2,
+    title: 'Track Your Workouts',
+    description: 'Start a session, log your weights and reps, use the rest timer between sets.',
+  },
+  {
+    number: 3,
+    title: 'See Your Progress',
+    description: 'View personal records, workout history, and track your body metrics over time.',
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen">
+      {/* Hero */}
+      <section className="min-h-[85vh] flex flex-col items-center justify-center text-center px-4 md:px-8 bg-gradient-to-b from-primary/5 via-background to-background">
+        <div className="bg-primary/10 p-4 rounded-2xl mb-6">
+          <Dumbbell className="w-10 h-10 text-primary" />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-foreground max-w-3xl">
+          Free Workout Schedule Builder
+        </h1>
+        <p className="mt-4 text-lg md:text-xl text-muted-foreground max-w-2xl">
+          Build, track, and share your workout schedules. No signup. No cost. Works offline.
+        </p>
+        <div className="mt-8 flex flex-col sm:flex-row gap-4">
+          <Button size="lg" asChild>
+            <Link href="/create-schedule">
+              Create Schedule
+              <ArrowRight className="ml-2 w-4 h-4" />
+            </Link>
+          </Button>
+          <Button size="lg" variant="outline" asChild>
+            <Link href="/create-schedule?sample=true">View Sample</Link>
+          </Button>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Value Propositions */}
+      <section className="flex flex-wrap justify-center gap-3 py-10 px-4">
+        {valueProps.map((item) => (
+          <Badge
+            key={item.label}
+            variant="secondary"
+            className="px-4 py-2 text-sm gap-2"
+          >
+            <item.icon className="w-4 h-4" />
+            {item.label}
+          </Badge>
+        ))}
+      </section>
+
+      {/* Features Grid */}
+      <section className="py-16 px-4 md:px-8">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl font-bold text-center mb-10">
+            Why Gym Schedule Builder?
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {features.map((feature) => (
+              <Card key={feature.title}>
+                <CardHeader>
+                  <div className="bg-primary/10 p-3 rounded-xl w-fit mb-2">
+                    <feature.icon className="w-6 h-6 text-primary" />
+                  </div>
+                  <CardTitle>{feature.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground">{feature.description}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section className="py-16 px-4 md:px-8 bg-muted/50">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl font-bold text-center mb-10">How It Works</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {steps.map((step) => (
+              <div key={step.number} className="flex flex-col items-center text-center">
+                <div className="bg-primary text-primary-foreground rounded-full w-12 h-12 flex items-center justify-center font-bold text-lg mb-4">
+                  {step.number}
+                </div>
+                <h3 className="text-xl font-semibold mb-2">{step.title}</h3>
+                <p className="text-muted-foreground">{step.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Demo Video Placeholder */}
+      <section className="py-16 px-4 md:px-8">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl font-bold text-center mb-8">See It In Action</h2>
+          <div className="aspect-video bg-muted rounded-xl flex flex-col items-center justify-center border border-border">
+            <Play className="w-12 h-12 text-muted-foreground mb-3" />
+            <p className="text-muted-foreground">Demo video coming soon</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="py-20 px-4 md:px-8 bg-primary/5 text-center">
+        <h2 className="text-3xl font-bold mb-4">Ready to Build Your Schedule?</h2>
+        <p className="text-muted-foreground mb-8 max-w-lg mx-auto">
+          Start planning your workouts in minutes. No account needed, completely free.
+        </p>
+        <Button size="lg" asChild>
+          <Link href="/create-schedule">
+            Get Started — It&apos;s Free
+            <ArrowRight className="ml-2 w-4 h-4" />
+          </Link>
+        </Button>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-8 px-4 text-center border-t border-border">
+        <p className="text-sm text-muted-foreground">
+          Gym Schedule Builder &middot; Free &amp; Open Source &middot; {new Date().getFullYear()}
+        </p>
+      </footer>
+    </main>
   );
 }
